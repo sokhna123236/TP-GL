@@ -1,40 +1,49 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <title>Ajouter Enseignant</title>
 </head>
 <body>
-<h1>Remplir le formilaire</h1>
-<form>
+<h1>Ajouter un Enseignant</h1>
+
+<form th:action="@{/enseignant/save}" th:object="${enseignant}" method="post">
     <div>
         <label>Matricule</label>
-        <input type="text">
+        <input type="text" th:field="*{matricule}" placeholder="Matricule">
     </div>
     <div>
-        <label>Prenom</label>
-        <input type="text">
+        <label>Prénom</label>
+        <input type="text" th:field="*{prenom}" placeholder="Prénom">
     </div>
-
     <div>
         <label>Nom</label>
-        <input type="text">
+        <input type="text" th:field="*{nom}" placeholder="Nom">
     </div>
     <div>
-        <label>Tel</label>
-        <input type="text">
+        <label>Adresse</label>
+        <input type="text" th:field="*{adresse}" placeholder="Adresse">
     </div>
-   <div>
-       <label>Email</label>
-       <input type="text">
-   </div>
-   <div>
-       <label>statut</label>
-       <input type="text">
-   </div>
+    <div>
+        <label>Téléphone</label>
+        <input type="text" th:field="*{telephone}" placeholder="Téléphone">
+    </div>
+    <div>
+        <label>Email</label>
+        <input type="email" th:field="*{mail}" placeholder="Email">
+    </div>
+    <div>
+        <label>Statut</label>
+        <select th:field="*{statut}">
+            <option th:each="s : ${T(org.uasz.enums.Statut).values()}"
+                    th:value="${s}"
+                    th:text="${s}">Statut</option>
+        </select>
+    </div>
+
     <button type="submit">Envoyer</button>
-
-
 </form>
+
+<a th:href="@{/enseignant/index}">Retour à la liste</a>
 </body>
 </html>
